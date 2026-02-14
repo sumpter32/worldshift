@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent: #00ff88;
+  --bg: #0a0a0a;
+  --text: #ffffff;
+  --dim: #666666;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 2rem;
+}
+
+.glow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,255,136,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content {
+  text-align: center;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.title {
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.accent {
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(0,255,136,0.5);
+}
+
+.tagline {
+  font-size: 1.25rem;
+  color: var(--dim);
+  margin-bottom: 3rem;
+}
+
+/* Animated Portal */
+.portal {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 3rem;
+}
+
+.ring {
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.ring1 {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  animation: spin 8s linear infinite;
+}
+
+.ring2 {
+  width: 75%;
+  height: 75%;
+  top: 12.5%;
+  left: 12.5%;
+  animation: spin 6s linear infinite reverse;
+}
+
+.ring3 {
+  width: 50%;
+  height: 50%;
+  top: 25%;
+  left: 25%;
+  animation: spin 4s linear infinite;
+}
+
+.core {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  top: 35%;
+  left: 35%;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 60px var(--accent), 0 0 100px rgba(0,255,136,0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* Features */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--dim);
+  padding: 0.5rem 1rem;
+  border: 1px solid #222;
+  border-radius: 100px;
+}
+
+.emoji {
+  font-size: 1.2rem;
+}
+
+.coming {
+  font-size: 0.875rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 3rem;
+}
+
+/* Echo Quote */
+.echo {
+  background: rgba(255,255,255,0.03);
+  border-left: 3px solid var(--accent);
+  padding: 1.5rem;
+  text-align: left;
+  border-radius: 0 8px 8px 0;
+}
+
+.echo-text {
+  font-style: italic;
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.echo-sig {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .features {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .portal {
+    width: 150px;
+    height: 150px;
+  }
+}
